@@ -13,13 +13,25 @@ count, Chinese/Japanese/English names & descriptions, NSFW blur, ticking tags to
 
 ## Quick start
 
-**Needs:** ComfyUI (mid-2024 or newer) + internet — searches call the online API `aipaintworks.com` (50 searches per IP per day).
+**Requires:** ComfyUI with frontend **≥ 1.2.4** (mid-2024 or newer — the Sidebar Tabs API
+`extensionManager.registerSidebarTab`) + internet; searches call the online API `aipaintworks.com`
+(50 searches per IP per day).
 
-**Install** (pick one):
-- **ComfyUI-Manager** — search `Tag Semantic Search` (publisher AIPaintWorks) → Install → restart ComfyUI. A yellow "Pending Security Review" badge is normal; the node stays installable.
-- **Manual** — `git clone https://github.com/noirene0519/comfyui-aipaint-tags` into `ComfyUI/custom_nodes/`, then restart.
+**Install** (pick one, then restart ComfyUI):
+- **ComfyUI-Manager** — search `Tag Semantic Search` (publisher AIPaintWorks / `@noirene0519`) →
+  Install. Works under default security settings; a yellow "Pending Security Review" badge is normal.
+- **comfy-cli** — `comfy node install tag-semantic-search`.
+- **Git URL** — Manager "Install via Git URL" with this repo's URL. Manager defaults
+  `allow_git_url_install = false` (loopback only) — set it `true` in `config.ini` first.
+- **Manual** — `git clone https://github.com/noirene0519/comfyui-aipaint-tags` into `ComfyUI/custom_nodes/`.
 
-**Use it:** click the book icon in the left toolbar → pick a mode, type a description, press Search → tick tags → choose a CLIP Text Encode node and Insert (or Copy all). The UI and tag language follow ComfyUI's own setting.
+Registry page: [registry.comfy.org/nodes/tag-semantic-search](https://registry.comfy.org/nodes/tag-semantic-search).
+
+**First run:** a book icon appears in the left toolbar (hover shows the tool name) — click it, pick a
+mode, type a description, press Search → tick tags → choose a CLIP Text Encode node and Insert (or Copy
+all). **The UI and tag/description language follow ComfyUI's own setting** (Settings → Comfy.Locale:
+Traditional Chinese / Simplified Chinese / Japanese / English; other locales fall back to English). The
+panel has no language selector of its own.
 
 ## Architecture (Route A: thin client)
 
@@ -34,23 +46,6 @@ Sidebar panel JS  ──fetch──▶  ComfyUI backend proxy /aipaint_tags/*  �
 The front-end only calls a same-origin ComfyUI route; the proxy forwards server-side — avoiding
 browser CORS and keeping the endpoint hidden. Daily quota is per caller IP (50 distinct searches
 per day on the hosted site).
-
-## Installation
-
-**Requires ComfyUI frontend ≥ 1.2.4** (the Sidebar Tabs API `extensionManager.registerSidebarTab`;
-any ComfyUI from mid-2024 onward qualifies).
-
-- **Comfy Registry (recommended)**: in ComfyUI-Manager search `Tag Semantic Search` (publisher
-  AIPaintWorks / `@noirene0519`) and install — works under default security settings.
-- **Git URL**: Manager "Install via Git URL" with this repo's URL. Note Manager defaults
-  `allow_git_url_install = false` and only honors it on loopback — set `allow_git_url_install = true`
-  in `config.ini`.
-- **Manual**: clone into `ComfyUI/custom_nodes/` and restart ComfyUI.
-
-After install a book icon appears in the left toolbar (hover shows the tool name). **The UI and the
-tag/description language follow ComfyUI's own language setting** (Settings → Comfy.Locale; Traditional
-Chinese / Simplified Chinese / Japanese / English, other locales fall back to English). The panel has
-no language selector of its own.
 
 ## Configuration
 

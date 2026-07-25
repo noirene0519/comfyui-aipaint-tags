@@ -12,13 +12,24 @@ CLIP Text Encode ノードの末尾へ挿入、またはクリップボードへ
 
 ## クイックスタート
 
-**必要環境：** ComfyUI（2024 年半ば以降）＋インターネット——検索はオンライン API `aipaintworks.com` を呼び出します（1 IP あたり 1 日 50 回）。
+**必要環境：** ComfyUI フロントエンド **≥ 1.2.4**（2024 年半ば以降——サイドバー Tabs API
+`extensionManager.registerSidebarTab`）＋インターネット；検索はオンライン API `aipaintworks.com` を
+呼び出します（1 IP あたり 1 日 50 回）。
 
-**インストール**（いずれか）：
-- **ComfyUI-Manager** — `Tag Semantic Search`（発行者 AIPaintWorks）を検索 → Install → ComfyUI を再起動。黄色の「Pending Security Review」バッジは正常で、そのままインストールできます。
-- **手動** — `git clone https://github.com/noirene0519/comfyui-aipaint-tags` を `ComfyUI/custom_nodes/` へ、その後再起動。
+**インストール**（いずれか、その後 ComfyUI を再起動）：
+- **ComfyUI-Manager** — `Tag Semantic Search`（発行者 AIPaintWorks／`@noirene0519`）を検索 → Install。
+  デフォルトのセキュリティ設定で可；黄色の「Pending Security Review」バッジは正常です。
+- **comfy-cli** — `comfy node install tag-semantic-search`。
+- **Git URL** — Manager の「Install via Git URL」に本 repo の URL を入力。Manager の既定は
+  `allow_git_url_install = false` かつループバックのみ有効——先に `config.ini` で `true` に設定してください。
+- **手動** — `git clone https://github.com/noirene0519/comfyui-aipaint-tags` を `ComfyUI/custom_nodes/` へ。
 
-**使い方：** 左のツールバーの**本アイコン**をクリック → モードを選び説明を入力して Search → タグにチェック → CLIP Text Encode ノードを選んで Insert（または Copy all）。UI とタグの言語は ComfyUI の設定に従います。
+Registry ページ：[registry.comfy.org/nodes/tag-semantic-search](https://registry.comfy.org/nodes/tag-semantic-search)。
+
+**初回起動：** 左のツールバーに**本アイコン**が出ます（ホバーでツール名を表示）——クリックし、モードを
+選び説明を入力して Search → タグにチェック → CLIP Text Encode ノードを選んで Insert（または Copy all）。
+**UI とタグ/説明の言語は ComfyUI 自身の言語設定に追従します**（Settings → Comfy.Locale；繁体中国語／
+簡体中国語／日本語／英語、その他は英語にフォールバック）。パネル自体に言語切替はありません。
 
 ## アーキテクチャ（ルート A：シンクライアント）
 
@@ -32,22 +43,6 @@ CLIP Text Encode ノードの末尾へ挿入、またはクリップボードへ
 フロントは同一オリジンの ComfyUI ルートのみを呼び、代理がサーバ側で転送——ブラウザの CORS を
 回避し、エンドポイントも隠します。1 日のクォータは呼び出し元 IP 単位（公開サイトで 1 日 50 回の
 異なる検索）。
-
-## インストール
-
-**必要条件：ComfyUI フロントエンド ≥ 1.2.4**（サイドバー Tabs API
-`extensionManager.registerSidebarTab`。2024 年半ば以降の ComfyUI なら概ね満たします）。
-
-- **Comfy Registry（推奨）**：ComfyUI-Manager で `Tag Semantic Search`（発行者 AIPaintWorks／
-  `@noirene0519`）を検索してインストール（デフォルトのセキュリティ設定で可）。
-- **Git URL**：Manager の「Install via Git URL」に本 repo の URL を入力。Manager の既定は
-  `allow_git_url_install = false` かつループバックのみ有効——`config.ini` で
-  `allow_git_url_install = true` に設定してください。
-- **手動**：`ComfyUI/custom_nodes/` へ clone し、ComfyUI を再起動。
-
-インストール後、左のツールバーに本アイコンのタブが出ます（ホバーでツール名を表示）。
-**UI とタグ/説明の言語は ComfyUI 自身の言語設定に追従します**（Settings → Comfy.Locale；
-繁体中国語/簡体中国語/日本語/英語、その他の言語は英語にフォールバック）。パネル自体に言語切替はありません。
 
 ## 設定
 

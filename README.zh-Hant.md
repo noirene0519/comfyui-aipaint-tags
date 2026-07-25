@@ -11,13 +11,22 @@ NSFW 遮蔽、勾選標籤組成 PROMPT（可調權重），再一鍵附加到�
 
 ## 快速開始
 
-**需求：** ComfyUI（2024 年中以後版本）＋可連網——搜尋會呼叫線上 API `aipaintworks.com`（每 IP 每日 50 次）。
+**需求：** ComfyUI 前端 **≥ 1.2.4**（2024 年中以後——側欄 Tabs API `extensionManager.registerSidebarTab`）
+＋可連網；搜尋會呼叫線上 API `aipaintworks.com`（每 IP 每日 50 次）。
 
-**安裝**（擇一）：
-- **ComfyUI-Manager** — 搜尋 `Tag Semantic Search`（發布者 AIPaintWorks）→ Install → 重啟 ComfyUI。若顯示黃色「Pending Security Review」標記屬正常，仍可正常安裝。
-- **手動** — 把 `git clone https://github.com/noirene0519/comfyui-aipaint-tags` clone 進 `ComfyUI/custom_nodes/`，再重啟。
+**安裝**（擇一，裝完重啟 ComfyUI）：
+- **ComfyUI-Manager** — 搜尋 `Tag Semantic Search`（發布者 AIPaintWorks／`@noirene0519`）→ Install。
+  預設安全設定即可；若顯示黃色「Pending Security Review」標記屬正常。
+- **comfy-cli** — `comfy node install tag-semantic-search`。
+- **Git URL** — Manager「Install via Git URL」填本 repo 網址。Manager 預設 `allow_git_url_install = false`
+  且僅回環位址生效——須先在 `config.ini` 設為 `true`。
+- **手動** — 把 `git clone https://github.com/noirene0519/comfyui-aipaint-tags` clone 進 `ComfyUI/custom_nodes/`。
 
-**開始用：** 左側工具列點**書本圖示** → 選模式、輸入描述、按 Search → 勾選標籤 → 選一個 CLIP Text Encode 節點按 Insert（或 Copy all）。介面與標籤語言跟隨 ComfyUI 本身設定。
+Registry 頁面：[registry.comfy.org/nodes/tag-semantic-search](https://registry.comfy.org/nodes/tag-semantic-search)。
+
+**首次開啟：** 左側工具列出現**書本圖示**（滑入顯示工具名）——點它，選模式、輸入描述、按 Search →
+勾選標籤 → 選一個 CLIP Text Encode 節點按 Insert（或 Copy all）。**介面與標籤/釋義語言自動跟隨 ComfyUI
+的語言設定**（Settings → Comfy.Locale；繁中／简中／日本語／English，其餘語系退英文），面板本身無語言選項。
 
 ## 架構（路線 A：薄客戶端）
 
@@ -30,19 +39,6 @@ NSFW 遮蔽、勾選標籤組成 PROMPT（可調權重），再一鍵附加到�
 
 前端只打 ComfyUI 同源路由，代理在伺服器端轉呼線上 API——避開瀏覽器 CORS、端點不外露。
 日配額按呼叫端 IP 計（線上站每日 50 次不同搜尋）。
-
-## 安裝
-
-**需求：ComfyUI 前端 ≥ 1.2.4**（側欄 Tabs API `extensionManager.registerSidebarTab` 自此版起可用；
-一般 2024 年中以後的 ComfyUI 皆滿足）。
-
-- **Comfy Registry（建議）**：ComfyUI-Manager 搜尋 `Tag Semantic Search`（發布者 AIPaintWorks／`@noirene0519`）安裝（預設安全設定即可）。
-- **Git URL**：Manager「Install via Git URL」填本 repo 網址。注意 Manager 預設 `allow_git_url_install = false`
-  且僅回環位址生效——須在 `config.ini` 設 `allow_git_url_install = true`。
-- **手動**：clone 到 `ComfyUI/custom_nodes/`，重啟 ComfyUI。
-
-裝好後左側工具列出現書本圖示分頁（滑入顯示工具名）。**介面與標籤/釋義語言自動跟隨 ComfyUI 的語言設定**
-（Settings → Comfy.Locale；繁中/简中/日本語/English，其餘語系退英文），面板本身無語言選項。
 
 ## 設定
 

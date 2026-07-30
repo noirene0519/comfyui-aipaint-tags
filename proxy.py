@@ -46,16 +46,23 @@ async def _get_session() -> aiohttp.ClientSession:
     return _session
 
 
+# 限流資訊 header（面板 429 分流用：Remaining=0＝日配額耗盡、其餘＝QPS 突發）
+_RATELIMIT_HEADERS = ("Retry-After", "X-RateLimit-Limit", "X-RateLimit-Remaining")
+
+
 async def _forward_post(path: str, payload: dict) -> web.Response:
-    """轉呼上游 POST，原樣回傳 JSON 與狀態碼（含 429/503 讓前端據以提示）。"""
+    """轉呼上游 POST，原樣回傳 JSON 與狀態碼（含 429/503 讓前端據以提示）；
+    限流 header 一併轉發（面板據以區分日配額耗盡 vs 請求過快）。"""
     session = await _get_session()
     try:
         async with session.post(f"{API_BASE}{path}", json=payload) as resp:
             body = await resp.read()
+            headers = {k: resp.headers[k] for k in _RATELIMIT_HEADERS if k in resp.headers}
             return web.Response(
                 body=body,
                 status=resp.status,
                 content_type="application/json",
+                headers=headers,
             )
     except aiohttp.ClientError as e:
         return web.json_response({"detail": f"無法連線線上服務：{e}"}, status=502)
